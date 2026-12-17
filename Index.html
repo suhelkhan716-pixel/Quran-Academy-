@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Quran Academy — Qari Suhel Ahmad Islahi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAF7F0;
+  --ink: #1F2A24;
+  --muted: #4A5750;
+  --head: #0F4C3A;
+  --card: #FFFFFF;
+  --line: #E4DCC8;
+  --band: #F0E9D6;
+  --hero: #0F4C3A;
+  --gold: #E3B659;
+  --gold-d: #A87A1E;
+  --btn: #0F4C3A;
+  --btn-t: #FFFFFF;
+  --shadow: 0 8px 24px rgba(15, 76, 58, 0.08);
+  --radius: 16px;
+}
+[data-theme="dark"] {
+  --bg: #101814;
+  --ink: #EDE8DA;
+  --muted: #B5BDB6;
+  --head: #E3B659;
+  --card: #18231D;
+  --line: #2B3A31;
+  --band: #16211B;
+  --hero: #0B3A2B;
+  --gold: #E3B659;
+  --gold-d: #E3B659;
+  --btn: #E3B659;
+  --btn-t: #0F3D2E;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, sans-serif;
+  line-height: 1.6;
+  padding-bottom: 92px;
+  transition: background 0.25s, color 0.25s;
+}
+.ar {
+  font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+  direction: rtl;
+  line-height: 1.9;
+}
+h1, h2, h3, .logo {
+  font-family: 'Amiri', serif;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+/* Top Header */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo-wrap { display: flex; align-items: center; gap: 10px; }
+.logo-badge {
+  width: 38px; height: 38px; border-radius: 12px;
+  background: var(--hero); color: var(--gold);
+  display: grid; place-items: center; font-size: 20px; font-weight: 700;
+  border: 1.5px solid var(--gold);
+}
+.logo-text { font-size: 21px; font-weight: 700; color: var(--head); line-height: 1.1; }
+.logo-sub { font-size: 11px; color: var(--muted); font-family: 'Inter', sans-serif; }
+.theme-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--band); border: 1px solid var(--line);
+  display: grid; place-items: center; font-size: 18px;
+}
+
+/* Container & Tabs */
+.container { max-width: 780px; margin: 0 auto; padding: 16px; }
+.tab-panel { display: none; animation: fadeIn 0.25s ease; }
+.tab-panel.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Hero */
+.hero {
+  background: var(--hero); color: #FAF7F0;
+  border-radius: 22px; padding: 28px 20px;
+  text-align: center; position: relative; overflow: hidden;
+  border: 1px solid rgba(227, 182, 89, 0.35);
+  margin-bottom: 18px;
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0; opacity: 0.12;
+  background: radial-gradient(circle at 50% 25%, #E3B659, transparent 65%);
+  pointer-events: none;
+}
+.date-pill {
+  display: inline-block; padding: 5px 14px; border-radius: 999px;
+  background: rgba(227, 182, 89, 0.16); color: #F5D78E;
+  font-size: 12px; font-weight: 600; margin-bottom: 12px;
+  border: 1px solid rgba(227, 182, 89, 0.35);
+}
+.bismillah { font-size: 30px; color: var(--gold); margin-bottom: 8px; }
+.hero h1 { font-size: 28px; line-height: 1.25; margin-bottom: 8px; }
+.hero p { font-size: 14px; color: #E6E0CF; max-width: 520px; margin: 0 auto 18px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 20px; border-radius: 999px; font-weight: 600; font-size: 14px;
+  transition: transform 0.15s;
+}
+.btn:active { transform: scale(0.97); }
+.btn-gold { background: var(--gold); color: #0F3D2E; }
+.btn-outline { border: 1.5px solid var(--gold); color: var(--gold); }
+.btn-primary { background: var(--btn); color: var(--btn-t); }
+.btn-soft { background: var(--band); color: var(--head); border: 1px solid var(--line); }
+
+/* Cards & Grids */
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 18px;
+  box-shadow: var(--shadow); margin-bottom: 16px;
+}
+.sec-title {
+  font-size: 22px; color: var(--head); margin-bottom: 10px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.quick-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px;
+}
+.q-tile {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 16px; padding: 14px 8px; text-align: center;
+  box-shadow: var(--shadow); transition: transform 0.15s;
+}
+.q-tile:active { transform: scale(0.96); }
+.q-ico { font-size: 24px; margin-bottom: 6px; }
+.q-lbl { font-size: 12px; font-weight: 600; color: var(--head); }
+
+/* Tasbeeh */
+.tasbeeh-box { text-align: center; }
+.tasbeeh-count {
+  font-size: 54px; font-weight: 700; color: var(--head);
+  font-family: 'Amiri', serif; line-height: 1.1; margin: 10px 0;
+}
+.tasbeeh-tap {
+  width: 110px; height: 110px; border-radius: 50%;
+  background: var(--hero); color: var(--gold);
+  border: 3px solid var(--gold); font-size: 16px; font-weight: 700;
+  margin: 10px auto; display: grid; place-items: center;
+  box-shadow: 0 8px 20px rgba(15, 76, 58, 0.25);
+}
+.tasbeeh-tap:active { transform: scale(0.94); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.chip {
+  padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  background: var(--band); color: var(--ink); border: 1px solid var(--line);
+}
+.chip.active { background: var(--btn); color: var(--btn-t); border-color: var(--btn); }
+
+/* Inputs */
+.search-input, .f-input {
+  width: 100%; padding: 12px 14px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  font-size: 15px; margin-bottom: 12px; font-family: inherit;
+}
+
+/* Surah List & Reader */
+.surah-list { display: grid; gap: 8px; max-height: 340px; overflow-y: auto; padding-right: 4px; }
+.surah-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 14px; border-radius: 14px;
+  background: var(--bg); border: 1px solid var(--line); text-align: left;
+}
+.surah-item:hover { border-color: var(--gold); }
+.s-num {
+  width: 34px; height: 34px; border-radius: 10px;
+  background: var(--hero); color: var(--gold);
+  display: grid; place-items: center; font-weight: 700; font-size: 13px; margin-right: 12px;
+}
+.ayah-card {
+  padding: 16px; border-radius: 14px; background: var(--bg);
+  border: 1px solid var(--line); margin-bottom: 12px;
+}
+.ayah-ar { font-size: 26px; color: var(--head); text-align: right; margin-bottom: 8px; }
+.ayah-ur { font-size: 15px; color: var(--ink); text-align: right; direction: rtl; margin-bottom: 6px; }
+.ayah-en { font-size: 13px; color: var(--muted); }
+
+/* Audio Studio */
+.audio-box {
+  background: var(--band); border: 1px solid var(--line);
+  border-radius: 14px; padding: 14px; margin-bottom: 14px;
+}
+audio { width: 100%; margin-top: 8px; height: 40px; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0; }
+th, td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: center; }
+th { background: var(--band); color: var(--head); font-weight: 700; }
+
+/* Bottom Nav */
+.bnav {
+  position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+  width: min(94%, 520px); z-index: 50;
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 999px; padding: 6px 8px;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+.bnav button {
+  padding: 8px 4px; border-radius: 999px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: 11px; font-weight: 600; color: var(--muted);
+}
+.bnav button.active { background: var(--hero); color: var(--gold); }
+.bnav span.ico { font-size: 17px; }
+
+/* Floating WhatsApp */
+.wa-float {
+  position: fixed; right: 16px; bottom: 84px; z-index: 45;
+  width: 54px; height: 54px; border-radius: 50%;
+  background: #25D366; color: #fff;
+  display: grid; place-items: center; font-size: 26px;
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.4);
+}
+
+/* Modal */
+.modal {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(0,0,0,0.6); display: none;
+  align-items: center; justify-content: center; padding: 16px;
+}
+.modal.open { display: flex; }
+.modal-box {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 20px; padding: 22px; max-width: 480px; width: 100%;
+  max-height: 85vh; overflow-y: auto;
+}
+details {
+  background: var(--bg); border: 1px solid var(--line);
+  border-radius: 12px; padding: 10px 14px; margin-bottom: 8px;
+}
+summary { font-weight: 600; color: var(--head); cursor: pointer; }
+details p { margin-top: 8px; font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo-wrap">
+    <div class="logo-badge">ق</div>
+    <div>
+      <div class="logo-text">Quran Academy</div>
+      <div class="logo-sub">Qari Suhel Ahmad Islahi</div>
+    </div>
+  </div>
+  <button class="theme-btn" id="themeToggle" title="Switch Theme">🌙</button>
+</header>
+
+<main class="container">
+
+  <!-- HOME TAB -->
+  <section id="tab-home" class="tab-panel active">
+    <div class="hero">
+      <div class="date-pill" id="todayDate">Loading date...</div>
+      <div class="bismillah ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <h1>Quran Academy</h1>
+      <p>Qari Suhel Ahmad Islahi ke saath ghar baithe Noorani Qaida, Nazra, Tajweed aur Hifz seekhein — saath mein Pura Quran, Ahadeeth, Duaaen aur Namaz Guide.</p>
+      <div class="btn-row">
+        <button class="btn btn-gold" onclick="switchTab('academy')">🎓 Book Free Trial</button>
+        <button class="btn btn-outline" onclick="switchTab('quran')">📖 Read Quran</button>
+      </div>
+    </div>
+
+    <div class="quick-grid">
+      <button class="q-tile" onclick="switchTab('quran')"><div class="q-ico">📖</div><div class="q-lbl">Quran (114)</div></button>
+      <button class="q-tile" onclick="openSurah(105)"><div class="q-ico">🎙️</div><div class="q-lbl">Qari Suhel</div></button>
+      <button class="q-tile" onclick="switchTab('hadith')"><div class="q-ico">📚</div><div class="q-lbl">Ahadeeth</div></button>
+      <button class="q-tile" onclick="switchTab('ibadat');showIbadat('dua')"><div class="q-ico">🤲</div><div class="q-lbl">Masnoon Dua</div></button>
+      <button class="q-tile" onclick="switchTab('ibadat');showIbadat('namaz')"><div class="q-ico">🕌</div><div class="q-lbl">Namaz Guide</div></button>
+      <button class="q-tile" onclick="switchTab('academy')"><div class="q-ico">🎓</div><div class="q-lbl">Courses</div></button>
+    </div>
+
+    <div class="card">
+      <div class="sec-title"><span>🎙️ Featured Tilawat — Surah Al-Fil</span></div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Qari Suhel Ahmad Islahi ki awaaz mein apni `.m4a` / `.mp3` recording upload karke ya Mishary Alafasy ki tilawat sunein.</p>
+      <button class="btn btn-primary" onclick="openSurah(105)">▶ Open Surah Al-Fil Player</button>
+    </div>
+
+    <div class="card">
+      <div class="sec-title"><span>✨ Ayat of the Day</span></div>
+      <div class="ar" style="font-size:24px;color:var(--head);text-align:right;margin-bottom:6px;">وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ</div>
+      <p style="font-size:14px;color:var(--muted);">"Aur beshak humne Quran ko nasihat ke liye aasan kar diya hai, toh kya koi hai jo nasihat hasil kare?" (Surah Al-Qamar 54:17)</p>
+    </div>
+
+    <div class="card tasbeeh-box">
+      <div class="sec-title"><span>📿 Digital Tasbeeh</span><button class="chip" onclick="resetTasbeeh()">Reset</button></div>
+      <div class="chips" id="dhikrChips">
+        <button class="chip active" onclick="setDhikr(this,'SubhanAllah — سُبْحَانَ اللَّهِ')">SubhanAllah</button>
+        <button class="chip" onclick="setDhikr(this,'Alhamdulillah — الْحَمْدُ لِلَّهِ')">Alhamdulillah</button>
+        <button class="chip" onclick="setDhikr(this,'Allahu Akbar — اللَّهُ أَكْبَرُ')">Allahu Akbar</button>
+        <button class="chip" onclick="setDhikr(this,'Astaghfirullah — أَسْتَغْفِرُ اللَّهَ')">Astaghfirullah</button>
+        <button class="chip" onclick="setDhikr(this,'Durood Sharif — اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ')">Durood</button>
+      </div>
+      <div id="dhikrLabel" style="font-size:14px;font-weight:600;color:var(--gold-d);">SubhanAllah — سُبْحَانَ اللَّهِ</div>
+      <div class="tasbeeh-count" id="tasbeehCount">0</div>
+      <button class="tasbeeh-tap" onclick="tapTasbeeh()">TAP</button>
+    </div>
+  </section>
+
+  <!-- QURAN TAB -->
+  <section id="tab-quran" class="tab-panel">
+    <div class="card">
+      <div class="sec-title"><span>📖 Al-Quran Al-Kareem (114 Surahs)</span></div>
+      <input type="text" id="surahSearch" class="search-input" placeholder="Surah ka naam ya number likhein (e.g. Yaseen, Mulk, 105)..." oninput="renderSurahList()">
+      <div class="chips" style="justify-content:flex-start;">
+        <button class="chip" onclick="openSurah(1)">Al-Fatiha</button>
+        <button class="chip" onclick="openSurah(36)">Yaseen</button>
+        <button class="chip" onclick="openSurah(55)">Ar-Rahman</button>
+        <button class="chip" onclick="openSurah(67)">Al-Mulk</button>
+        <button class="chip" onclick="openSurah(105)">Al-Fil (105)</button>
+        <button class="chip" onclick="openSurah(112)">Al-Ikhlas</button>
+      </div>
+      <div class="surah-list" id="surahList"></div>
+    </div>
+
+    <div class="card" id="readerCard" style="display:none;">
+      <div class="sec-title">
+        <span id="readerTitle">Surah Al-Fatiha</span>
+        <div style="display:flex;gap:6px;">
+          <button class="chip" onclick="changeFont(-2)">A-</button>
+          <button class="chip" onclick="changeFont(2)">A+</button>
+        </div>
+      </div>
+
+      <div class="audio-box">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+          <button class="chip active" id="recMishary" onclick="setReciter('mishary')">🎧 Mishary Alafasy</button>
+          <button class="chip" id="recSuhel" onclick="setReciter('suhel')">🎙️ Qari Suhel Ahmad Islahi</button>
+        </div>
+        <div id="suhelControls" style="display:none;margin-bottom:8px;">
+          <label class="btn btn-soft" style="font-size:12px;padding:7px 12px;">
+            📁 Upload Voice (.mp3 / .m4a)
+            <input type="file" id="voiceFile" accept="audio/*" style="display:none;" onchange="saveCustomAudio(event)">
+          </label>
+          <button class="chip" onclick="clearCustomAudio()" style="margin-left:6px;">🗑️ Clear</button>
+          <div id="voiceStatus" style="font-size:12px;color:var(--muted);margin-top:6px;">Is Surah ke liye apni voice file select karein.</div>
+        </div>
+        <audio id="quranAudio" controls></audio>
+      </div>
+
+      <div id="ayahContainer"></div>
+    </div>
+  </section>
+
+  <!-- HADITH TAB -->
+  <section id="tab-hadith" class="tab-panel">
+    <div class="card">
+      <div class="sec-title"><span>📚 Sihah Sittah — Ahadeeth</span></div>
+      <input type="text" id="hadithSearch" class="search-input" placeholder="Hadith search karein (e.g. Quran, Namaz, Maa, Sabr)..." oninput="renderHadith()">
+      <div class="chips" style="justify-content:flex-start;" id="bookChips">
+        <button class="chip active" onclick="filterBook(this,'All')">All Books</button>
+        <button class="chip" onclick="filterBook(this,'Bukhari')">Sahih Bukhari</button>
+        <button class="chip" onclick="filterBook(this,'Muslim')">Sahih Muslim</button>
+        <button class="chip" onclick="filterBook(this,'Tirmidhi')">Jami Tirmidhi</button>
+        <button class="chip" onclick="filterBook(this,'Abu Dawud')">Abu Dawud</button>
+      </div>
+      <div id="hadithList"></div>
+    </div>
+  </section>
+
+  <!-- IBADAT TAB -->
+  <section id="tab-ibadat" class="tab-panel">
+    <div class="chips" style="margin-bottom:14px;">
+      <button class="chip active" id="btnDua" onclick="showIbadat('dua')">🤲 Masnoon Duaaen</button>
+      <button class="chip" id="btnNamaz" onclick="showIbadat('namaz')">🕌 Namaz & Wudu Guide</button>
+    </div>
+
+    <div id="ibadatDua">
+      <div class="card">
+        <div class="sec-title"><span>🤲 Masnoon Duaaen</span></div>
+        <div id="duaList"></div>
+      </div>
+    </div>
+
+    <div id="ibadatNamaz" style="display:none;">
+      <div class="card">
+        <div class="sec-title"><span>🕌 5 Waqt ki Namaz — Rakaat</span></div>
+        <table>
+          <thead><tr><th>Namaz</th><th>Sunnat</th><th>Farz</th><th>Sunnat/Witr</th><th>Total</th></tr></thead>
+          <tbody>
+            <tr><td><b>Fajr</b></td><td>2</td><td>2</td><td>-</td><td>4</td></tr>
+            <tr><td><b>Zuhr</b></td><td>4</td><td>4</td><td>2 + 2 Nafl</td><td>12</td></tr>
+            <tr><td><b>Asr</b></td><td>4 (Ghair)</td><td>4</td><td>-</td><td>8</td></tr>
+            <tr><td><b>Maghrib</b></td><td>-</td><td>3</td><td>2 + 2 Nafl</td><td>7</td></tr>
+            <tr><td><b>Isha</b></td><td>4 (Ghair)</td><td>4</td><td>2 + 3 Witr</td><td>13</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="sec-title"><span>💧 Wudu ke 4 Faraiz</span></div>
+        <ol style="padding-left:20px;font-size:14px;color:var(--muted);">
+          <li>Poora chehra dhona (peshani ke baalon se thodi ke neeche aur ek kaan se dusre kaan tak).</li>
+          <li>Dono haath kohniyon samet dhona.</li>
+          <li>Chauthai sar ka masah karna.</li>
+          <li>Dono paon takhnon samet dhona.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <div class="sec-title"><span>🧎 Namaz ka Mukammal Tareeqa</span></div>
+        <ol style="padding-left:20px;font-size:14px;color:var(--muted);line-height:1.8;">
+          <li><b>Niyyat & Takbeer-e-Tahreema:</b> Qibla rukh khade hokar "Allahu Akbar" kahein aur haath baandh lein.</li>
+          <li><b>Sana, Ta'awwuz, Tasmiyah:</b> Subhanakallahumma padhein, phir Surah Fatiha aur koi ek Surah milayein.</li>
+          <li><b>Ruku:</b> "Allahu Akbar" kehte hue jhukein aur 3 baar "Subhana Rabbiyal Azeem" kahein.</li>
+          <li><b>Qauma:</b> "Sami Allahu Liman Hamidah — Rabbana Lakal Hamd" kehte hue seedhe khade hon.</li>
+          <li><b>Sajdah (2 baar):</b> "Allahu Akbar" kehte hue sajde mein jayein aur 3 baar "Subhana Rabbiyal A'la" kahein.</li>
+          <li><b>Qa'dah & Salam:</b> Tashahhud, Durood Ibrahim aur Dua-e-Masura padh kar pehle daayein phir baayein Salam pherein.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACADEMY TAB -->
+  <section id="tab-academy" class="tab-panel">
+    <div class="card" style="text-align:center;background:var(--hero);color:#FAF7F0;">
+      <div style="font-size:13px;color:var(--gold);font-weight:600;">FOUNDER &amp; QURAN TEACHER</div>
+      <h2 style="color:#FAF7F0;font-size:28px;margin:4px 0;">Qari Suhel Ahmad Islahi</h2>
+      <p style="font-size:14px;color:#E6E0CF;margin-bottom:14px;">One-to-One Live Online Quran Classes — Hindi, Urdu, Arabic &amp; English mein.</p>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="https://wa.me/919956889582" target="_blank">💬 WhatsApp: +91 99568 89582</a>
+        <a class="btn btn-outline" href="tel:+919956889582">📞 Direct Call</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title"><span>🎓 Our Courses &amp; Monthly Fees</span></div>
+      <div style="display:grid;gap:12px;">
+        <div style="padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <h3 style="color:var(--head);font-size:20px;">Noorani Qaida</h3>
+            <p style="font-size:13px;color:var(--muted);">Beginners &amp; kids: Arabic letters, sounds &amp; joining.</p>
+            <strong style="color:var(--gold-d);">₹299 / month</strong>
+          </div>
+          <button class="btn btn-primary" onclick="selectCourse('Noorani Qaida (₹299/mo)')">Join</button>
+        </div>
+        <div style="padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <h3 style="color:var(--head);font-size:20px;">Nazra &amp; Tajweed</h3>
+            <p style="font-size:13px;color:var(--muted);">Fluent Quran reading with Makharij &amp; Tajweed rules.</p>
+            <strong style="color:var(--gold-d);">₹399 / month</strong>
+          </div>
+          <button class="btn btn-primary" onclick="selectCourse('Nazra & Tajweed (₹399/mo)')">Join</button>
+        </div>
+        <div style="padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <h3 style="color:var(--head);font-size:20px;">Hifz-ul-Quran</h3>
+            <p style="font-size:13px;color:var(--muted);">Daily memorisation plan, revision &amp; personal follow-up.</p>
+            <strong style="color:var(--gold-d);">₹499 / month</strong>
+          </div>
+          <button class="btn btn-primary" onclick="selectCourse('Hifz-ul-Quran (₹499/mo)')">Join</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="admissionForm">
+      <div class="sec-title"><span>📝 Free Trial Admission Form</span></div>
+      <input class="f-input" id="fName" placeholder="Student ka Naam (Required)">
+      <input class="f-input" id="fAge" type="number" placeholder="Umar (Age)">
+      <input class="f-input" id="fPhone" type="tel" placeholder="WhatsApp / Phone Number">
+      <select class="f-input" id="fCourse">
+        <option>Noorani Qaida (₹299/mo)</option>
+        <option>Nazra &amp; Tajweed (₹399/mo)</option>
+        <option>Hifz-ul-Quran (₹499/mo)</option>
+      </select>
+      <select class="f-input" id="fTeacher">
+        <option>Teacher Preference: Any</option>
+        <option>Male Teacher</option>
+        <option>Female Teacher</option>
+      </select>
+      <button class="btn btn-primary" style="width:100%;" onclick="submitAdmission()">💬 Send Details on WhatsApp</button>
+    </div>
+
+    <div class="card">
+      <div class="sec-title"><span>❓ Frequently Asked Questions</span></div>
+      <details><summary>Kya pehli trial class sach mein free hai?</summary><p>Ji haan, pehli live one-to-one trial class bilkul free hai.</p></details>
+      <details><summary>Kya female teacher available hain?</summary><p>Ji haan, bachchon aur khwateen ke liye female teacher ka intezam hai.</p></details>
+      <details><summary>Contact Email &amp; WhatsApp kya hai?</summary><p>WhatsApp: +91 99568 89582 | Email: suhelkhan716@gmail.com</p></details>
+    </div>
+  </section>
+
+</main>
+
+<a class="wa-float" href="https://wa.me/919956889582?text=Assalamu%20Alaikum%20Qari%20Suhel%20Sahab!%20Mujhe%20Quran%20Academy%20join%20karni%20hai." target="_blank" title="WhatsApp">💬</a>
+
+<nav class="bnav">
+  <button class="active" data-tab="home" onclick="switchTab('home')"><span class="ico">🏠</span>Home</button>
+  <button data-tab="quran" onclick="switchTab('quran')"><span class="ico">📖</span>Quran</button>
+  <button data-tab="hadith" onclick="switchTab('hadith')"><span class="ico">📚</span>Hadith</button>
+  <button data-tab="ibadat" onclick="switchTab('ibadat')"><span class="ico">🤲</span>Ibadat</button>
+  <button data-tab="academy" onclick="switchTab('academy')"><span class="ico">🎓</span>Academy</button>
+</nav>
+
+<script>
+const WHATSAPP_NUMBER = "919956889582";
+
+// Theme Toggle
+const root = document.documentElement;
+const themeBtn = document.getElementById('themeToggle');
+const savedTheme = localStorage.getItem('qa_theme') || 'light';
+root.setAttribute('data-theme', savedTheme);
+themeBtn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+themeBtn.onclick = () => {
+  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  localStorage.setItem('qa_theme', next);
+  themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
+};
+
+// Date
+try {
+  const now = new Date();
+  const greg = now.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+  const hijri = new Intl.DateTimeFormat('en-TN-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+  document.getElementById('todayDate').textContent = `${hijri}  •  ${greg}`;
+} catch(e) {
+  document.getElementById('todayDate').textContent = new Date().toDateString();
+}
+
+// Navigation
+function switchTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  document.querySelectorAll('.bnav button').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Tasbeeh
+let tCount = parseInt(localStorage.getItem('qa_tasbeeh') || '0', 10);
+document.getElementById('tasbeehCount').textContent = tCount;
+function tapTasbeeh() {
+  tCount++;
+  document.getElementById('tasbeehCount').textContent = tCount;
+  localStorage.setItem('qa_tasbeeh', tCount);
+  if (navigator.vibrate) navigator.vibrate(25);
+}
+function resetTasbeeh() {
+  tCount = 0;
+  document.getElementById('tasbeehCount').textContent = 0;
+  localStorage.setItem('qa_tasbeeh', 0);
+}
+function setDhikr(el, txt) {
+  document.querySelectorAll('#dhikrChips .chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('dhikrLabel').textContent = txt;
+}
+
+// 114 Surahs
+const SURAHS = [
+  "Al-Fatiha","Al-Baqarah","Aal-E-Imran","An-Nisa","Al-Maidah","Al-Anam","Al-Araf","Al-Anfal","At-Tawbah","Yunus",
+  "Hud","Yusuf","Ar-Rad","Ibrahim","Al-Hijr","An-Nahl","Al-Isra","Al-Kahf","Maryam","Ta-Ha",
+  "Al-Anbiya","Al-Hajj","Al-Muminun","An-Nur","Al-Furqan","Ash-Shuara","An-Naml","Al-Qasas","Al-Ankabut","Ar-Rum",
+  "Luqman","As-Sajdah","Al-Ahzab","Saba","Fatir","Ya-Sin","As-Saffat","Sad","Az-Zumar","Ghafir",
+  "Fussilat","Ash-Shura","Az-Zukhruf","Ad-Dukhan","Al-Jathiyah","Al-Ahqaf","Muhammad","Al-Fath","Al-Hujurat","Qaf",
+  "Adh-Dhariyat","At-Tur","An-Najm","Al-Qamar","Ar-Rahman","Al-Waqiah","Al-Hadid","Al-Mujadila","Al-Hashr","Al-Mumtahanah",
+  "As-Saff","Al-Jumuah","Al-Munafiqun","At-Taghabun","At-Talaq","At-Tahrim","Al-Mulk","Al-Qalam","Al-Haqqah","Al-Maarij",
+  "Nuh","Al-Jinn","Al-Muzzammil","Al-Muddaththir","Al-Qiyamah","Al-Insan","Al-Mursalat","An-Naba","An-Naziat","Abasa",
+  "At-Takwir","Al-Infitar","Al-Mutaffifin","Al-Inshiqaq","Al-Buruj","At-Tariq","Al-Ala","Al-Ghashiyah","Al-Fajr","Al-Balad",
+  "Ash-Shams","Al-Lail","Ad-Duha","Ash-Sharh","At-Tin","Al-Alaq","Al-Qadr","Al-Bayyinah","Az-Zalzalah","Al-Adiyat",
+  "Al-Qariah","At-Takathur","Al-Asr","Al-Humazah","Al-Fil","Quraish","Al-Maun","Al-Kawthar","Al-Kafirun","An-Nasr",
+  "Al-Masad","Al-Ikhlas","Al-Falaq","An-Nas"
+];
+
+let currentSurah = 1;
+let currentReciter = 'mishary';
+let arFontSize = 26;
+
+function renderSurahList() {
+  const q = (document.getElementById('surahSearch').value || '').toLowerCase();
+  const list = document.getElementById('surahList');
+  list.innerHTML = SURAHS.map((name, i) => {
+    const num = i + 1;
+    if (q && !name.toLowerCase().includes(q) && !String(num).includes(q)) return '';
+    return `<button class="surah-item" onclick="openSurah(${num})">
+      <div style="display:flex;align-items:center;"><span class="s-num">${num}</span><strong>${name}</strong></div>
+      <span style="font-size:12px;color:var(--gold-d);font-weight:600;">Read ▶</span>
+    </button>`;
+  }).join('');
+}
+renderSurahList();
+
+const OFFLINE_FIL = [
+  { ar: "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ", ur: "کیا تم نے نہیں دیکھا کہ تمہارے رب نے ہاتھی والوں کے ساتھ کیا کیا؟", en: "Have you not considered how your Lord dealt with the companions of the elephant?" },
+  { ar: "أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ", ur: "کیا اس نے ان کا داؤ بے کار نہیں کر دیا؟", en: "Did He not make their plan into misguidance?" },
+  { ar: "وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ", ur: "اور ان پر جھنڈ کے جھنڈ پرندے بھیج دیے۔", en: "And He sent against them birds in flocks," },
+  { ar: "تَرْمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ", ur: "جو ان پر پکی مٹی کے کنکر پھینکتے تھے۔", en: "Striking them with stones of hard clay," },
+  { ar: "فَجَعَلَهُمْ كَعَصْفٍ مَّأْكُولٍ", ur: "پس انہیں کھائے ہوئے بھوسے کی طرح کر دیا۔", en: "And He made them like eaten straw." }
+];
+
+async function openSurah(num) {
+  switchTab('quran');
+  currentSurah = num;
+  document.getElementById('readerCard').style.display = 'block';
+  document.getElementById('readerTitle').textContent = `${num}. Surah ${SURAHS[num - 1]}`;
+  const container = document.getElementById('ayahContainer');
+  container.innerHTML = '<p style="text-align:center;color:var(--muted);padding:20px;">Loading Surah...</p>';
+  updateAudioSource();
+
+  try {
+    const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}/editions/quran-uthmani,ur.jalandhry,en.asad`);
+    const data = await res.json();
+    const ar = data.data[0].ayahs;
+    const ur = data.data[1].ayahs;
+    const en = data.data[2].ayahs;
+    container.innerHTML = ar.map((a, idx) => `
+      <div class="ayah-card">
+        <div class="ayah-ar ar" style="font-size:${arFontSize}px">${a.text} ﴿${a.numberInSurah}﴾</div>
+        <div class="ayah-ur">${ur[idx].text}</div>
+        <div class="ayah-en">${en[idx].text}</div>
+      </div>`).join('');
+  } catch (e) {
+    if (num === 105) {
+      container.innerHTML = OFFLINE_FIL.map((a, idx) => `
+        <div class="ayah-card">
+          <div class="ayah-ar ar" style="font-size:${arFontSize}px">${a.ar} ﴿${idx+1}﴾</div>
+          <div class="ayah-ur">${a.ur}</div>
+          <div class="ayah-en">${a.en}</div>
+        </div>`).join('');
+    } else {
+      container.innerHTML = '<p style="color:var(--muted);">Internet connect karein is Surah ka poora Arabic + Urdu tarjuma load karne ke liye.</p>';
+    }
+  }
+  document.getElementById('readerCard').scrollIntoView({ behavior: 'smooth' });
+}
+
+function changeFont(delta) {
+  arFontSize = Math.max(18, Math.min(42, arFontSize + delta));
+  document.querySelectorAll('.ayah-ar').forEach(el => el.style.fontSize = arFontSize + 'px');
+}
+
+// Audio & IndexedDB for Qari Suhel's Voice
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open('QariSuhelAudioDB', 1);
+    req.onupgradeneeded = () => req.result.createObjectStore('audios');
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function setReciter(r) {
+  currentReciter = r;
+  document.getElementById('recMishary').classList.toggle('active', r === 'mishary');
+  document.getElementById('recSuhel').classList.toggle('active', r === 'suhel');
+  document.getElementById('suhelControls').style.display = r === 'suhel' ? 'block' : 'none';
+  updateAudioSource();
+}
+
+async function updateAudioSource() {
+  const audio = document.getElementById('quranAudio');
+  const status = document.getElementById('voiceStatus');
+  if (currentReciter === 'mishary') {
+    const padded = String(currentSurah).padStart(3, '0');
+    audio.src = `https://server8.mp3quran.net/afs/${padded}.mp3`;
+    return;
+  }
+  try {
+    const db = await openDB();
+    const tx = db.transaction('audios', 'readonly');
+    const req = tx.objectStore('audios').get('surah_' + currentSurah);
+    req.onsuccess = () => {
+      if (req.result) {
+        audio.src = URL.createObjectURL(req.result);
+        status.textContent = '✅ Qari Suhel Ahmad Islahi ki voice loaded hai! Play dabayein.';
+      } else {
+        audio.removeAttribute('src');
+        audio.load();
+        status.textContent = 'Is Surah ke liye upar se apni .m4a ya .mp3 voice select karein.';
+      }
+    };
+  } catch (e) {
+    status.textContent = 'Apni voice file select karein.';
+  }
+}
+
+async function saveCustomAudio(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const db = await openDB();
+  const tx = db.transaction('audios', 'readwrite');
+  tx.objectStore('audios').put(file, 'surah_' + currentSurah);
+  tx.oncomplete = () => updateAudioSource();
+}
+
+async function clearCustomAudio() {
+  const db = await openDB();
+  const tx = db.transaction('audios', 'readwrite');
+  tx.objectStore('audios').delete('surah_' + currentSurah);
+  tx.oncomplete = () => updateAudioSource();
+}
+
+// Ahadeeth
+const AHADEETH = [
+  { book: "Bukhari", ar: "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ", text: "Tum mein sabse behtar woh hai jo Quran seekhe aur dusron ko sikhaye.", ref: "Sahih al-Bukhari 5027" },
+  { book: "Bukhari", ar: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ", text: "Aamaal ka daromadar niyyaton par hai.", ref: "Sahih al-Bukhari 1" },
+  { book: "Muslim", ar: "الطُّهُورُ شَطْرُ الإِيمَانِ", text: "Paki aur safai Imaan ka aadha hissa hai.", ref: "Sahih Muslim 223" },
+  { book: "Tirmidhi", ar: "خَيْرُكُمْ خَيْرُكُمْ لِأَهْلِهِ", text: "Tum mein sabse behtar woh hai jo apne ghar walon ke saath sabse accha ho.", ref: "Jami at-Tirmidhi 3895" },
+  { book: "Abu Dawud", ar: "مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ", text: "Jo kisi neki ki rahnumai kare use karne wale ke barabar sawab milta hai.", ref: "Sunan Abi Dawud 5129" },
+  { book: "Bukhari", ar: "الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ", text: "Asli Musalman woh hai jiski zubaan aur haath se dusre Musalman mehfooz rahein.", ref: "Sahih al-Bukhari 10" }
+];
+let activeBook = 'All';
+function filterBook(el, book) {
+  activeBook = book;
+  document.querySelectorAll('#bookChips .chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderHadith();
+}
+function renderHadith() {
+  const q = (document.getElementById('hadithSearch').value || '').toLowerCase();
+  document.getElementById('hadithList').innerHTML = AHADEETH.filter(h =>
+    (activeBook === 'All' || h.book === activeBook) &&
+    (!q || h.text.toLowerCase().includes(q) || h.ref.toLowerCase().includes(q))
+  ).map(h => `<div class="ayah-card">
+    <div class="ar" style="font-size:22px;color:var(--head);text-align:right;margin-bottom:6px;">${h.ar}</div>
+    <p style="font-size:14px;margin-bottom:4px;">${h.text}</p>
+    <small style="color:var(--gold-d);font-weight:600;">${h.ref}</small>
+  </div>`).join('');
+}
+renderHadith();
+
+// Ibadat & Duas
+const DUAS = [
+  { title: "Ilm mein Izafe ki Dua", ar: "رَبِّ زِدْنِي عِلْمًا", tr: "Ae mere Rab! Mere ilm mein izafa farma." },
+  { title: "Khana Khane se Pehle", ar: "بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ", tr: "Allah ke naam se aur Allah ki barkat par." },
+  { title: "Sone se Pehle ki Dua", ar: "اللَّهُمَّ بِاسْمِكَ أَمُوتُ وَأَحْيَا", tr: "Ae Allah! Tere hi naam se marta hoon aur jeeta hoon." },
+  { title: "Ghar se Nikalne ki Dua", ar: "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ", tr: "Allah ke naam se, maine Allah par bharosa kiya." },
+  { title: "Safar ki Dua", ar: "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا", tr: "Paak hai woh zaat jisne is sawari ko hamare qabu mein kar diya." },
+  { title: "Dunya aur Akhirat ki Bhalai", ar: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً", tr: "Ae hamare Rab! Hamein dunya aur akhirat dono mein bhalai ata farma." }
+];
+document.getElementById('duaList').innerHTML = DUAS.map(d => `
+  <div class="ayah-card">
+    <strong style="color:var(--head);display:block;margin-bottom:4px;">${d.title}</strong>
+    <div class="ar" style="font-size:22px;color:var(--gold-d);text-align:right;margin-bottom:4px;">${d.ar}</div>
+    <p style="font-size:13px;color:var(--muted);">${d.tr}</p>
+  </div>`).join('');
+
+function showIbadat(type) {
+  document.getElementById('ibadatDua').style.display = type === 'dua' ? 'block' : 'none';
+  document.getElementById('ibadatNamaz').style.display = type === 'namaz' ? 'block' : 'none';
+  document.getElementById('btnDua').classList.toggle('active', type === 'dua');
+  document.getElementById('btnNamaz').classList.toggle('active', type === 'namaz');
+}
+
+// Academy Form
+function selectCourse(c) {
+  document.getElementById('fCourse').value = c;
+  document.getElementById('admissionForm').scrollIntoView({ behavior: 'smooth' });
+}
+function submitAdmission() {
+  const name = document.getElementById('fName').value.trim();
+  if (!name) { alert('Kripya student ka naam likhein.'); return; }
+  const age = document.getElementById('fAge').value.trim() || '-';
+  const phone = document.getElementById('fPhone').value.trim() || '-';
+  const course = document.getElementById('fCourse').value;
+  const teacher = document.getElementById('fTeacher').value;
+  const msg = `Assalamu Alaikum Qari Suhel Ahmad Islahi!\nMujhe Quran Academy mein Free Trial Class leni hai.\n\nName: ${name}\nAge: ${age}\nPhone: ${phone}\nCourse: ${course}\n${teacher}`;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+</script>
+</body>
+</html>
